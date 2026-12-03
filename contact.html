@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact & Kirim Naskah — Dime Publisher</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body class="antialiased selection:bg-[#7E7524] selection:text-white">
+
+  <div id="site-header"></div>
+
+  <main class="xl:pr-12 paper-texture min-h-screen">
+    <section class="bg-[#2C2B29] text-white py-16 border-b border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <span class="text-xs font-bold uppercase tracking-[0.25em] text-[#9B9030]">Hubungi Redaksi & Kirim Naskah</span>
+        <h1 class="font-serif-display text-3xl sm:text-5xl font-bold mt-2">Contact Us</h1>
+        <p class="text-sm sm:text-base text-white/75 mt-3 max-w-2xl leading-relaxed">
+          Punya pertanyaan seputar pemesanan buku, kerja sama pengadaan, atau ingin mengirimkan naskah untuk diterbitkan? Tim kami siap membantu Anda.
+        </p>
+      </div>
+    </section>
+
+    <section class="py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10">
+        
+        <!-- Left Column: Official Contact & Submission Guidelines -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="bg-[#2C2B29] text-white rounded-3xl p-8 space-y-5">
+            <h2 class="font-serif-display text-2xl font-bold">Informasi Kontak Resmi</h2>
+            <div class="space-y-4 text-sm">
+              <div>
+                <p class="text-xs uppercase tracking-wider text-[#9B9030] font-bold">Email Redaksi</p>
+                <p class="mt-0.5">dimepublisher@gmail.com</p>
+              </div>
+              <div>
+                <p class="text-xs uppercase tracking-wider text-[#9B9030] font-bold">Telepon / WhatsApp</p>
+                <p class="mt-0.5">+62 812-2646-0973</p>
+              </div>
+              <div>
+                <p class="text-xs uppercase tracking-wider text-[#9B9030] font-bold">Alamat Kantor</p>
+                <p class="mt-0.5 text-white/85">Jl. Slamet Riyadi No. 142, Sukoharjo, Jawa Tengah</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-3xl p-7 border border-[#132535]/10 space-y-3">
+            <h3 class="font-serif-display text-xl font-bold text-[#132535]">Ketentuan Pengiriman Naskah</h3>
+            <ul class="text-xs sm:text-sm text-[#132535]/80 space-y-2 leading-relaxed">
+              <li>1. Format dokumen <code>.doc / .docx</code> ukuran A4, font Times New Roman / Georgia 12 pt, spasi 1,5.</li>
+              <li>2. Sertakan sinopsis utuh maksimal 1 halaman & biodata singkat penulis.</li>
+              <li>3. Estimasi waktu kurasi redaksi adalah <strong>14–21 hari kerja</strong>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Right Column: Submission & Contact Form -->
+        <div class="lg:col-span-7 bg-white rounded-3xl p-8 sm:p-10 border border-[#132535]/10">
+          <h2 class="font-serif-display text-2xl font-bold text-[#132535]">Formulir Kirim Naskah & Pesan</h2>
+          <p class="text-xs sm:text-sm text-[#132535]/65 mt-1">Isi formulir di bawah ini untuk pengajuan naskah atau pertanyaan seputar buku.</p>
+
+          <form onsubmit="handleContactSubmit(event)" class="mt-6 space-y-4">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-[#132535]/75 mb-1.5">Nama Lengkap / Pena *</label>
+                <input type="text" id="c-name" required placeholder="Nama Anda" class="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-[#132535]/15 text-sm focus:outline-none focus:border-[#7E7524]" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-[#132535]/75 mb-1.5">Email Aktif *</label>
+                <input type="email" id="c-email" required placeholder="nama@email.com" class="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-[#132535]/15 text-sm focus:outline-none focus:border-[#7E7524]" />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-[#132535]/75 mb-1.5">Nomor WhatsApp *</label>
+                <input type="text" id="c-phone" required placeholder="+62 812-..." class="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-[#132535]/15 text-sm focus:outline-none focus:border-[#7E7524]" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-[#132535]/75 mb-1.5">Tujuan Pengajuan *</label>
+                <select id="c-purpose" class="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-[#132535]/15 text-sm focus:outline-none focus:border-[#7E7524]">
+                  <option value="Pengiriman Naskah - Jalur Kurasi">Pengiriman Naskah - Jalur Kurasi</option>
+                  <option value="Pengiriman Naskah - Paket Indie">Pengiriman Naskah - Paket Indie</option>
+                  <option value="Pemesanan Buku & Katalog">Pemesanan Buku & Katalog</option>
+                  <option value="Kerja Sama & Pengadaan">Kerja Sama & Pengadaan</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-[#132535]/75 mb-1.5">Judul Naskah / Subjek Pesan *</label>
+              <input type="text" id="c-subject" required placeholder="Contoh: Pengajuan Naskah Novel — Senja di Pelabuhan" class="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-[#132535]/15 text-sm focus:outline-none focus:border-[#7E7524]" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-[#132535]/75 mb-1.5">Sinopsis Singkat / Tautan Google Drive / Pesan *</label>
+              <textarea id="c-message" rows="4" required placeholder="Tuliskan pesan Anda atau tempel tautan Google Drive naskah (.docx/.pdf)..." class="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-[#132535]/15 text-sm focus:outline-none focus:border-[#7E7524]"></textarea>
+            </div>
+
+            <button type="submit" class="w-full py-3.5 rounded-xl bg-[#7E7524] hover:bg-[#635C1B] text-white text-xs font-bold uppercase tracking-wider shadow transition-colors">
+              Kirim Sekarang
+            </button>
+          </form>
+
+          <div id="contact-feedback" class="hidden mt-5 p-4 rounded-2xl bg-[#7E7524]/15 border border-[#7E7524] text-xs sm:text-sm text-[#132535] leading-relaxed"></div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/app.js"></script>
+  <script>
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('c-name').value;
+      const purpose = document.getElementById('c-purpose').value;
+      const subject = document.getElementById('c-subject').value;
+      const fb = document.getElementById('contact-feedback');
+      fb.classList.remove('hidden');
+      fb.innerHTML = `<strong>Terima kasih, ${name}!</strong> Pengajuan Anda untuk kategori <strong>${purpose}</strong> dengan subjek <em>“${subject}”</em> telah diterima redaksi Dime Publisher.`;
+      e.target.reset();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => renderSharedChrome('contact'));
+  </script>
+</body>
+</html>
