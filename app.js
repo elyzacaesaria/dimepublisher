@@ -106,7 +106,7 @@ const BOOKS_CATALOG = [
     pricePrint: 95000,
     priceBundle: 135000,
     featuredHome: true,
-    cover: 'assets/to-kill-a-mockingbird.jpg',
+    cover: 'to-kill-a-mockingbird.jpg',
     audiobook: {
       duration: '11j 42m',
     },
