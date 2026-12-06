@@ -914,7 +914,7 @@ function renderSharedChrome(activePage) {
   const navItems = [
     { id: 'home', label: 'Home', href: 'index.html' },
     { id: 'books', label: 'Books Catalog', href: 'books.html' },
-    { id: 'services', label: 'Publishing Services', href: 'services.html' },
+    { id: 'services', label: 'Publishing Services', href: 'publishing-services.html' },
     { id: 'blogs', label: 'Blogs', href: 'blogs.html' },
     { id: 'about', label: 'About Us', href: 'about.html' },
     { id: 'contact', label: 'Contact', href: 'contact.html' }
