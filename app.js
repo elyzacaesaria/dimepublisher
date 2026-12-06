@@ -308,7 +308,7 @@ const BOOKS_CATALOG = [
     pricePrint: 112000,
     priceBundle: 152000,
     featuredHome: false,
-    cover: 'hawkeye-volume-5.jpg',
+    cover: 'hawkeye-vol-5.jpg',
     audiobook: {
       duration: '3j 35m',
     },
