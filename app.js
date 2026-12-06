@@ -126,7 +126,7 @@ const BOOKS_CATALOG = [
     pricePrint: 89000,
     priceBundle: 129000,
     featuredHome: false,
-    cover: 'assets/pride-and-prejudice.jpg',
+    cover: 'pride-and-prejudice.jpg',
     audiobook: {
       duration: '10j 18m', 
     },
@@ -146,7 +146,7 @@ const BOOKS_CATALOG = [
     pricePrint: 92000,
     priceBundle: 132000,
     featuredHome: false,
-    cover: 'assets/brave-new-world.jpg',
+    cover: 'brave-new-world.jpg',
     audiobook: {
       duration: '8j 55m',
     },
@@ -166,7 +166,7 @@ const BOOKS_CATALOG = [
     pricePrint: 94000,
     priceBundle: 134000,
     featuredHome: true,
-    cover: 'assets/serangkai.png',
+    cover: 'serangkai.png',
     audiobook: {
       duration: '7j 30m',
     },
@@ -186,7 +186,7 @@ const BOOKS_CATALOG = [
     pricePrint: 98000,
     priceBundle: 138000,
     featuredHome: true,
-    cover: 'assets/perempuan-yang-menangis-kepada-bulan-hitam.jpg',
+    cover: 'perempuan-yang-menangis-kepada-bulan-hitam.jpg',
     audiobook: {
       duration: '9j 12m',
     },
@@ -206,7 +206,7 @@ const BOOKS_CATALOG = [
     pricePrint: 75000,
     priceBundle: 115000,
     featuredHome: false,
-    cover: 'assets/poetry-in-our-heads.jpg',
+    cover: 'poetry-in-our-heads.jpg',
     audiobook: {
       duration: '4j 20m',
     },
@@ -228,7 +228,7 @@ const BOOKS_CATALOG = [
     pricePrint: 115000,
     priceBundle: 155000,
     featuredHome: false,
-    cover: 'assets/hawkeye,-volume-1-my-life-as-a-weapon.jpg',
+    cover: 'hawkeye,-volume-1-my-life-as-a-weapon.jpg',
     audiobook: {
       duration: '3j 55m',
     },
@@ -248,7 +248,7 @@ const BOOKS_CATALOG = [
     pricePrint: 115000,
     priceBundle: 155000,
     featuredHome: false,
-    cover: 'assets/hawkeye,-volume-2-little-hits.jpg',
+    cover: 'hawkeye,-volume-2-little-hits.jpg',
     audiobook: {
       duration: '3j 51m',
     },
@@ -268,7 +268,7 @@ const BOOKS_CATALOG = [
     pricePrint: 118000,
     priceBundle: 158000,
     featuredHome: false,
-    cover: 'assets/hawkeye,-volume-3-la-women.jpg',
+    cover: 'hawkeye,-volume-3-la-women.jpg',
     audiobook: {
       duration: '4j 05m',
     },
@@ -288,7 +288,7 @@ const BOOKS_CATALOG = [
     pricePrint: 120000,
     priceBundle: 160000,
     featuredHome: false,
-    cover: 'assets/hawkeye,-volume-4-rio-bravo.jpg',
+    cover: 'hawkeye,-volume-4-rio-bravo.jpg',
     audiobook: {
       duration: '4j 25m',
     },
@@ -308,7 +308,7 @@ const BOOKS_CATALOG = [
     pricePrint: 112000,
     priceBundle: 152000,
     featuredHome: false,
-    cover: 'assets/hawkeye-volume-5-all-new-hawkeyes.jpg',
+    cover: 'hawkeye-volume-5.jpg',
     audiobook: {
       duration: '3j 35m',
     },
@@ -328,7 +328,7 @@ const BOOKS_CATALOG = [
     pricePrint: 112000,
     priceBundle: 152000,
     featuredHome: false,
-    cover: 'assets/hawkeye,-volume-6-hawkeyes.jpg',
+    cover: 'hawkeye,-volume-6-hawkeyes.jpg',
     audiobook: {
       duration: '3j 45m',
     },
@@ -350,7 +350,7 @@ const BOOKS_CATALOG = [
     pricePrint: 135000,
     priceBundle: 175000,
     featuredHome: false,
-    cover: 'assets/steve-jobs.jpg',
+    cover: 'steve-jobs.jpg',
     audiobook: {
       duration: '21j 15m',
     },
@@ -370,7 +370,7 @@ const BOOKS_CATALOG = [
     pricePrint: 84000,
     priceBundle: 124000,
     featuredHome: false,
-    cover: 'assets/sang-revolusioner.jpg',
+    cover: 'sang-revolusioner.jpg',
     audiobook: {
       duration: '7j 10m',
     },
@@ -390,7 +390,7 @@ const BOOKS_CATALOG = [
     pricePrint: 96000,
     priceBundle: 136000,
     featuredHome: false,
-    cover: 'assets/kisah-buya-hamka.jpg',
+    cover: 'kisah-buya-hamka.jpg',
     audiobook: {
       duration: '9j 05m',
     },
@@ -410,7 +410,7 @@ const BOOKS_CATALOG = [
     pricePrint: 110000,
     priceBundle: 150000,
     featuredHome: false,
-    cover: 'assets/dari-penjara-ke-penjara.jpg',
+    cover: 'dari-penjara-ke-penjara.jpg',
     audiobook: {
       duration: '14j 20m',
     },
@@ -430,7 +430,7 @@ const BOOKS_CATALOG = [
     pricePrint: 98000,
     priceBundle: 138000,
     featuredHome: false,
-    cover: 'assets/catatan-seorang-demonstran.jpg',
+    cover: 'catatan-seorang-demonstran.jpg',
     audiobook: {
       duration: '11j 05m',
     },
@@ -450,7 +450,7 @@ const BOOKS_CATALOG = [
     pricePrint: 88000,
     priceBundle: 128000,
     featuredHome: false,
-    cover: 'assets/the-motorcycle-diaries.jpg',
+    cover: 'the-motorcycle-diaries.jpg',
     audiobook: {
       duration: '6j 55m',
     },
@@ -472,7 +472,7 @@ const BOOKS_CATALOG = [
     pricePrint: 108000,
     priceBundle: 148000,
     featuredHome: true,
-    cover: 'assets/atomic-habits.jpg',
+    cover: 'atomic-habits.jpg',
     audiobook: {
       duration: '8j 25m',
     },
@@ -492,7 +492,7 @@ const BOOKS_CATALOG = [
     pricePrint: 98000,
     priceBundle: 138000,
     featuredHome: false,
-    cover: 'assets/filosofi-teras.jpg',
+    cover: 'filosofi-teras.jpg',
     audiobook: {
       duration: '9j 18m',
     },
@@ -512,7 +512,7 @@ const BOOKS_CATALOG = [
     pricePrint: 88000,
     priceBundle: 128000,
     featuredHome: false,
-    cover: 'assets/the-art-of-solitude.jpg',
+    cover: 'the-art-of-solitude.jpg',
     audiobook: {
       duration: '6j 12m',
     },
@@ -532,7 +532,7 @@ const BOOKS_CATALOG = [
     pricePrint: 79000,
     priceBundle: 119000,
     featuredHome: false,
-    cover: 'assets/life-reset.jpg',
+    cover: 'life-reset.jpg',
     audiobook: {
       duration: '5j 28m',
     },
@@ -552,7 +552,7 @@ const BOOKS_CATALOG = [
     pricePrint: 98000,
     priceBundle: 138000,
     featuredHome: false,
-    cover: 'assets/duduk-lah.jpg',
+    cover: 'duduk-lah.jpg',
     audiobook: {
       duration: '10j 25m',
     },
@@ -572,7 +572,7 @@ const BOOKS_CATALOG = [
     pricePrint: 88000,
     priceBundle: 128000,
     featuredHome: false,
-    cover: 'assets/hidup-sederhana.jpg',
+    cover: 'hidup-sederhana.jpg',
     audiobook: {
       duration: '6j 12m',
     },
