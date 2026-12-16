@@ -12,15 +12,32 @@
   <div id="site-header"></div>
 
   <main class="xl:pr-12 paper-texture min-h-screen">
-    <section class="bg-[#2C2B29] text-white py-16 border-b border-white/10">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <span class="text-xs font-bold uppercase tracking-[0.25em] text-[#9B9030]">Hubungi Redaksi & Kirim Naskah</span>
-        <h1 class="font-serif-display text-3xl sm:text-5xl font-bold mt-2">Contact Us</h1>
-        <p class="text-sm sm:text-base text-white/75 mt-3 max-w-2xl leading-relaxed">
-          Punya pertanyaan seputar pemesanan buku, kerja sama pengadaan, atau ingin mengirimkan naskah untuk diterbitkan? Tim kami siap membantu Anda.
-        </p>
-      </div>
-    </section>
+    <section class="relative overflow-hidden bg-[#1e1d1b] py-10 text-white sm:py-12">
+      <!-- Gambar Latar di Sisi Kanan (Tumpang Tindih & Transparan) -->
+      <div class="pointer-events-none absolute inset-y-0 right-0 w-full md:w-3/5">
+        <img
+          src="assets/element-1632111023-17968814551670.jpg"
+          alt="Ilustrasi Ruang Redaksi Dime Publisher"
+          class="h-full w-full object-cover object-center opacity-25 mix-blend-luminosity"
+        />
+      <!-- Gradasi Halus agar Menyatu dengan Latar Gelap di Sisi Teks -->
+      <div class="absolute inset-0 bg-gradient-to-r from-[#1e1d1b] via-[#1e1d1b]/85 to-transparent"></div>
+    </div>
+      
+      <!-- Teks Utama di Sisi Kiri (Tampil di Atas Gambar) -->
+      <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-amber-400/85">
+          HUBUNGI REDAKSI & KIRIM NASKAH</span>
+       </p>
+       <h1 class="mt-1 font-serif text-3xl font-normal tracking-tight text-white sm:text-4xl">
+         Contact Us
+       </h1>
+       <p class="mt-1,5 max-w-xl text-xs leading-relaxed text-stone-300 sm:text-sm">
+          Punya pertanyaan seputar pemesanan buku atau ingin mengirimkan naskah untuk diterbitkan? Tim kami siap membantu Anda.
+       </p>
+     </div>
+   </section>
+    
 
     <section class="py-16">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10">
@@ -57,7 +74,7 @@
 
         <!-- Right Column: Submission & Contact Form -->
         <div class="lg:col-span-7 bg-white rounded-3xl p-8 sm:p-10 border border-[#132535]/10">
-          <h2 class="font-serif-display text-2xl font-bold text-[#132535]">Formulir Kirim Naskah & Pesan</h2>
+          <h2 class="font-serif-display text-2xl font-bold text-[#132535]">Formulir Pengiriman Naskah, Pertanyaan, & Pengaduan</h2>
           <p class="text-xs sm:text-sm text-[#132535]/65 mt-1">Isi formulir di bawah ini untuk pengajuan naskah atau pertanyaan seputar buku.</p>
 
           <form onsubmit="handleContactSubmit(event)" class="mt-6 space-y-4">
@@ -81,23 +98,45 @@
                 <label class="block text-xs font-bold uppercase tracking-wider text-[#132535]/75 mb-1.5">Tujuan Pengajuan *</label>
                 <select id="c-purpose" class="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-[#132535]/15 text-sm focus:outline-none focus:border-[#7E7524]">
                   <option value="Pengiriman Naskah - Jalur Kurasi">Pengiriman Naskah - Jalur Kurasi</option>
-                  <option value="Pengiriman Naskah - Paket Indie">Pengiriman Naskah - Paket Indie</option>
+                  <option value="Pengiriman Naskah - Paket">Pengiriman Naskah - Paket</option>
                   <option value="Pemesanan Buku & Katalog">Pemesanan Buku & Katalog</option>
-                  <option value="Kerja Sama & Pengadaan">Kerja Sama & Pengadaan</option>
+                  <option value="Pengaduan & Keluhan">Pengaduan & Keluhan (Komplain Pesanan/Layanan)</option>
                 </select>
               </div>
             </div>
 
             <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-[#132535]/75 mb-1.5">Judul Naskah / Subjek Pesan *</label>
-              <input type="text" id="c-subject" required placeholder="Contoh: Pengajuan Naskah Novel — Senja di Pelabuhan" class="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-[#132535]/15 text-sm focus:outline-none focus:border-[#7E7524]" />
+              <label class="block text-xs font-bold uppercase tracking-wider text-[#132535]/75 mb-1.5">Judul Naskah / Subjek Pertanyaan & Pengaduan *</label>
+              <input type="text" id="c-subject" required placeholder="Contoh: Pengajuan Naskah Novel — 'Judul' / Pengaduan pada Pesanan" class="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-[#132535]/15 text-sm focus:outline-none focus:border-[#7E7524]" />
             </div>
 
             <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-[#132535]/75 mb-1.5">Sinopsis Singkat / Tautan Google Drive / Pesan *</label>
-              <textarea id="c-message" rows="4" required placeholder="Tuliskan pesan Anda atau tempel tautan Google Drive naskah (.docx/.pdf)..." class="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-[#132535]/15 text-sm focus:outline-none focus:border-[#7E7524]"></textarea>
+              <label class="block text-xs font-bold uppercase tracking-wider text-[#132535]/75 mb-1.5">Sinopsis Singkat / Pertanyaan & Pengaduan *</label>
+              <textarea id="c-message" rows="4" required placeholder="Tuliskan sinopsis singkat anda / pertanyaan dan pengaduan Anda" class="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-[#132535]/15 text-sm focus:outline-none focus:border-[#7E7524]"></textarea>
             </div>
 
+            <!-- Kolom Upload Foto Bukti Komplain -->
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-stone-600">
+                Unggah File Naskah / Foto Bukti untuk Pengaduan pada Pesanan (DOCX, PDF, JPG, PNG, Maks. 15 MB)
+              </label>
+              <input
+                type="file"
+                id="complaint-photo"
+                accept="image/jpeg,image/png,image/webp"
+                class="mt-1.5 block w-full cursor-pointer rounded-xl border border-dashed border-stone-300 bg-stone-50 px-4 py-3 text-sm text-stone-600 file:mr-4 file:rounded-lg file:border-0 file:bg-stone-800 file:px-4 file:py-2 file:text-xs file:font-semibold file:text-white hover:file:bg-stone-700"
+              />
+              <div id="complaint-photo-preview-wrap" class="mt-3 hidden">
+                <p class="text-xs text-stone-500">Pratinjau foto terlampir:</p>
+                <img
+                  id="complaint-photo-preview"
+                  src=""
+                  alt="Pratinjau bukti pengaduan"
+                  class="mt-1.5 max-h-48 rounded-xl border border-stone-200 object-contain"
+                />
+              </div>
+            </div>
+            
             <button type="submit" class="w-full py-3.5 rounded-xl bg-[#7E7524] hover:bg-[#635C1B] text-white text-xs font-bold uppercase tracking-wider shadow transition-colors">
               Kirim Sekarang
             </button>
