@@ -1122,8 +1122,6 @@ function renderSharedChrome(activePage) {
             <select id="checkout-method" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#132535]/15 text-xs font-semibold">
               <option value="QRIS (GoPay / OVO / Dana / ShopeePay)">QRIS (GoPay / OVO / Dana / ShopeePay)</option>
               <option value="Transfer Bank / Virtual Account (BCA, BRI, BNI, Mandiri)">Transfer Bank / Virtual Account (BCA, BRI, BNI, Mandiri)</option>
-              <option value="Shopee Official Store">Shopee Official Store</option>
-              <option value="Tokopedia Official Store">Tokopedia Official Store</option>
             </select>
           </div>
           <button onclick="processCheckout()" class="w-full py-3.5 rounded-xl bg-[#7E7524] hover:bg-[#635C1B] text-white text-xs font-bold uppercase tracking-wider shadow">
