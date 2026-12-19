@@ -43,26 +43,57 @@
 
   <!-- Article Modal -->
   <div id="blog-detail-modal" class="fixed inset-0 bg-black/65 backdrop-blur-sm z-50 hidden items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-[#FAF8F5] rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-[#132535]/10 relative fade-in my-8" id="blog-detail-content"></div>
+    <div class="bg-[#FAF8F5] rounded-3xl max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border border-[#132535]/10 relative fade-in" id="blog-detail-content"></div>
   </div>
 
   <div id="site-footer"></div>
 
   <script src="app.js"></script>
   <script>
+    const BLOG_FALLBACK_COVER = typeof createBookCoverSVG === 'function'
+      ? createBookCoverSVG({
+          title: 'Dime Editorial',
+          author: 'Dime Publisher',
+          badge: 'Blog',
+          bg1: '#2C2B29',
+          bg2: '#132535',
+          accent: '#9B9030',
+          motif: 'book'
+        })
+      : '';
+
+    function getBlogCover(art) {
+      return art && art.cover ? art.cover : BLOG_FALLBACK_COVER;
+    }
+
     function openBlogModal(id) {
       const art = BLOGS_DATA.find(b => b.id === id);
       if (!art) return;
       const modal = document.getElementById('blog-detail-modal');
       const content = document.getElementById('blog-detail-content');
+      const coverSrc = getBlogCover(art);
+      const paragraphs = String(art.body)
+      .split(/\n\n+/)
+      .filter(Boolean)
+      .map(p => `<p>${p}</p>`)
+      .join('');
+
       content.innerHTML = `
         <button onclick="closeBlogModal()" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-[#F2EFEA] hover:bg-[#2C2B29] hover:text-white flex items-center justify-center font-bold">✕</button>
         <span class="px-3 py-1 rounded-lg bg-[#7E7524]/15 text-[#7E7524] text-xs font-bold">${art.category}</span>
         <h2 class="font-serif-display text-2xl sm:text-3xl font-bold text-[#132535] mt-3 leading-snug">${art.title}</h2>
         <p class="text-xs text-[#132535]/60 mt-2">${art.date} • ${art.readTime} • Redaksi Dime Publisher</p>
+        ${coverSrc ? `
+          <img
+            src="${coverSrc}"
+            alt="${art.title}"
+            onerror="this.onerror=null;this.src='${BLOG_FALLBACK_COVER}';"
+            class="w-full aspect-[16/9] object-cover rounded-2xl mt-4 border border-[#132535]/10 bg-stone-200"
+          />
+        ` : ''}
         <div class="mt-5 pt-5 border-t border-[#132535]/10 text-sm text-[#132535]/85 leading-relaxed space-y-4">
           <p class="font-semibold text-[#132535]">${art.summary}</p>
-          <p>${art.body}</p>
+          ${paragraphs}
         </div>
       `;
       modal.classList.remove('hidden');
@@ -78,25 +109,36 @@
     window.addEventListener('DOMContentLoaded', () => {
       renderSharedChrome('blogs');
       const grid = document.getElementById('blogs-page-grid');
-      grid.innerHTML = BLOGS_DATA.map((art, idx) => `
-        <article class="bg-white rounded-3xl p-7 border border-[#132535]/10 hover:border-[#7E7524]/50 transition-all flex flex-col justify-between ${idx === 0 ? 'lg:col-span-2' : ''}">
-          <div>
-            <div class="flex items-center justify-between text-xs mb-3">
-              <span class="px-2.5 py-1 rounded-lg bg-[#7E7524]/10 text-[#7E7524] font-bold">${art.category}</span>
-              <span class="text-[#132535]/55">${art.readTime}</span>
+      grid.innerHTML = BLOGS_DATA.map((art, idx) => {
+        const coverSrc = getBlogCover(art);
+        return `
+          <article class="bg-white rounded-3xl p-6 sm:p-7 border border-[#132535]/10 hover:border-[#7E7524]/50 transition-all flex flex-col justify-between ${idx === 0 ? 'lg:col-span-2' : ''}">
+            <div>
+              ${coverSrc ? `
+                <div onclick="openBlogModal('${art.id}')" class="overflow-hidden rounded-2xl mb-4 cursor-pointer bg-stone-200">
+                  <img
+                    src="${coverSrc}"
+                    alt="${art.title}"
+                    onerror="this.onerror=null;this.src='${BLOG_FALLBACK_COVER}';"
+                    class="w-full ${idx === 0 ? 'aspect-[21/9]' : 'aspect-[16/10]'} object-cover object-center hover:scale-[1.02] transition-transform duration-300"
+                  />
+                </div>
+              ` : ''}
+              <div class="flex items-center justify-between text-xs mb-3">
+                <span class="px-2.5 py-1 rounded-lg bg-[#7E7524]/10 text-[#7E7524] font-bold">${art.category}</span>
+                <span class="text-[#132535]/55">${art.readTime}</span>
+              </div>
+              <h2 onclick="openBlogModal('${art.id}')" class="font-serif-display ${idx === 0 ? 'text-2xl' : 'text-xl'} font-bold text-[#132535] leading-snug hover:text-[#7E7524] cursor-pointer transition-colors">
+                ${art.title}
+              </h2>
+              <p class="text-xs sm:text-sm text-[#132535]/75 mt-3 leading-relaxed">${art.summary}</p>
             </div>
-            <h2 onclick="openBlogModal('${art.id}')" class="font-serif-display ${idx === 0 ? 'text-2xl' : 'text-xl'} font-bold text-[#132535] leading-snug hover:text-[#7E7524] cursor-pointer transition-colors">
-              ${art.title}
-            </h2>
-            <p class="text-xs sm:text-sm text-[#132535]/75 mt-3 leading-relaxed">${art.summary}</p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-[#132535]/10 flex items-center justify-between">
-            <span class="text-xs text-[#132535]/55">${art.date}</span>
-            <button onclick="openBlogModal('${art.id}')" class="text-xs font-bold text-[#7E7524] hover:underline">Baca Selengkapnya →</button>
-          </div>
-        </article>
-      `).join('');
+            <div class="mt-6 pt-4 border-t border-[#132535]/10 flex items-center justify-between">
+              <span class="text-xs text-[#132535]/55">${art.date}</span>
+              <button onclick="openBlogModal('${art.id}')" class="text-xs font-bold text-[#7E7524] hover:underline">Baca Selengkapnya →</button>
+            </div>
+          </article>
+        `;
+      }).join('');
     });
   </script>
-</body>
-</html>

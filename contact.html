@@ -73,78 +73,184 @@
         </div>
 
         <!-- Right Column: Submission & Contact Form -->
-        <div class="lg:col-span-7 bg-white rounded-3xl p-8 sm:p-10 border border-[#132535]/10">
-          <h2 class="font-serif-display text-2xl font-bold text-[#132535]">Formulir Pengiriman Naskah, Pertanyaan, & Pengaduan</h2>
-          <p class="text-xs sm:text-sm text-[#132535]/65 mt-1">Isi formulir di bawah ini untuk pengajuan naskah atau pertanyaan seputar buku.</p>
+        <div class="lg:col-span-7 bg-white rounded-3xl p-7 sm:p-10 border border-[#132535]/10 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-serif-display text-2xl font-bold text-[#132535]">Layanan Redaksi & Pelanggan</h2>
+            <span class="px-3 py-1 rounded-full border border-[#7E7524]/40 bg-[#7E7524]/10 text-[#7E7524] text-[11px] font-bold uppercase tracking-wider">
+              Respon 1×24 Jam Kerja
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-[#132535]/65 mt-1">Pilih topik layanan di bawah ini untuk terhubung langsung ke WhatsApp resmi Dime Publisher.</p>
 
-          <form onsubmit="handleContactSubmit(event)" class="mt-6 space-y-4">
+          <!-- Tab Switcher (Semua tombol pakai type="button" agar tidak merusak form) -->
+          <div class="mt-6 grid grid-cols-3 gap-2 p-1.5 rounded-2xl bg-[#FAF8F5] border border-[#132535]/10">
+            <button
+              type="button"
+              id="tab-btn-naskah"
+              onclick="switchContactTab('naskah')"
+              class="py-2.5 px-3 rounded-xl text-xs font-bold transition-all bg-[#2C2B29] text-white shadow-xs"
+            >
+              Kirim Naskah
+            </button>
+            <button
+              type="button"
+              id="tab-btn-komplain"
+              onclick="switchContactTab('komplain')"
+              class="py-2.5 px-3 rounded-xl text-xs font-bold transition-all text-[#132535]/70 hover:text-[#132535]"
+            >
+              Komplain Pesanan
+            </button>
+            <button
+              type="button"
+              id="tab-btn-tanya"
+              onclick="switchContactTab('tanya')"
+              class="py-2.5 px-3 rounded-xl text-xs font-bold transition-all text-[#132535]/70 hover:text-[#132535]"
+            >
+              Tanya Umum
+            </button>
+          </div>
+
+          <!-- TAB 1: FORM KIRIM NASKAH -->
+          <form id="form-naskah" onsubmit="submitNaskahWA(event)" class="mt-6 space-y-4">
             <div class="grid sm:grid-cols-2 gap-4">
               <div>
                 <label class="block text-xs font-bold uppercase tracking-wider text-[#132535]/75 mb-1.5">Nama Lengkap / Pena *</label>
-                <input type="text" id="c-name" required placeholder="Nama Anda" class="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-[#132535]/15 text-sm focus:outline-none focus:border-[#7E7524]" />
+                <input type="text" id="n-name" required placeholder="Nama Anda" class="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-[#132535]/15 text-sm focus:outline-none focus:border-[#7E7524]" />
               </div>
               <div>
                 <label class="block text-xs font-bold uppercase tracking-wider text-[#132535]/75 mb-1.5">Email Aktif *</label>
-                <input type="email" id="c-email" required placeholder="nama@email.com" class="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-[#132535]/15 text-sm focus:outline-none focus:border-[#7E7524]" />
+                <input type="email" id="n-email" required placeholder="nama@email.com" class="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-[#132535]/15 text-sm focus:outline-none focus:border-[#7E7524]" />
               </div>
             </div>
 
             <div class="grid sm:grid-cols-2 gap-4">
               <div>
                 <label class="block text-xs font-bold uppercase tracking-wider text-[#132535]/75 mb-1.5">Nomor WhatsApp *</label>
-                <input type="text" id="c-phone" required placeholder="+62 812-..." class="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-[#132535]/15 text-sm focus:outline-none focus:border-[#7E7524]" />
+                <input type="text" id="n-phone" required placeholder="+62 812-..." class="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-[#132535]/15 text-sm focus:outline-none focus:border-[#7E7524]" />
               </div>
               <div>
-                <label class="block text-xs font-bold uppercase tracking-wider text-[#132535]/75 mb-1.5">Tujuan Pengajuan *</label>
-                <select id="c-purpose" class="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-[#132535]/15 text-sm focus:outline-none focus:border-[#7E7524]">
-                  <option value="Pengiriman Naskah - Jalur Kurasi">Pengiriman Naskah - Jalur Kurasi</option>
-                  <option value="Pengiriman Naskah - Paket">Pengiriman Naskah - Paket</option>
-                  <option value="Pertanyaan Umum & Pemesanan">Pertanyaan Umum & Pemesanan</option>
-                  <option value="Pengaduan & Keluhan">Pengaduan & Keluhan (Komplain Pesanan/Layanan)</option>
+                <label class="block text-xs font-bold uppercase tracking-wider text-[#132535]/75 mb-1.5">Jalur Penerbitan *</label>
+                <select id="n-track" class="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-[#132535]/15 text-sm focus:outline-none focus:border-[#7E7524]">
+                  <option value="Jalur Kurasi Redaksi (Gratis)">Jalur Kurasi Redaksi (Gratis)</option>
+                  <option value="Jalur Paket Penerbitan">Jalur Paket Penerbitan</option>
                 </select>
               </div>
             </div>
 
             <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-[#132535]/75 mb-1.5">Judul Naskah / Subjek Pertanyaan & Pengaduan *</label>
-              <input type="text" id="c-subject" required placeholder="Contoh: Pengajuan Naskah Novel — 'Judul' / Pengaduan pada Pesanan" class="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-[#132535]/15 text-sm focus:outline-none focus:border-[#7E7524]" />
+              <label class="block text-xs font-bold uppercase tracking-wider text-[#132535]/75 mb-1.5">Judul Naskah & Kategori *</label>
+              <input type="text" id="n-title" required placeholder="Contoh: Novel — Senja di Ujung Kota" class="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-[#132535]/15 text-sm focus:outline-none focus:border-[#7E7524]" />
             </div>
 
             <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-[#132535]/75 mb-1.5">Sinopsis Singkat / Pertanyaan & Pengaduan *</label>
-              <textarea id="c-message" rows="4" required placeholder="Tuliskan sinopsis singkat anda / pertanyaan dan pengaduan Anda" class="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-[#132535]/15 text-sm focus:outline-none focus:border-[#7E7524]"></textarea>
+              <label class="block text-xs font-bold uppercase tracking-wider text-[#132535]/75 mb-1.5">Sinopsis Singkat (Maks. 1 Halaman) *</label>
+              <textarea id="n-synopsis" rows="4" required placeholder="Tuliskan sinopsis singkat naskah Anda..." class="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-[#132535]/15 text-sm focus:outline-none focus:border-[#7E7524]"></textarea>
             </div>
 
-            <!-- Kolom Upload Foto Bukti Komplain -->
             <div>
-              <label class="block text-xs font-semibold uppercase tracking-wider text-stone-600">
-                Unggah File Naskah / Foto Bukti untuk Pengaduan pada Pesanan (DOCX, PDF, JPG, PNG, Maks. 15 MB)
-              </label>
-              <input
-                type="file"
-                id="script and complaint-photo"
-                accept="docx,pdf,image/jpeg,image/png"
-                class="mt-1.5 block w-full cursor-pointer rounded-xl border border-dashed border-stone-300 bg-stone-50 px-4 py-3 text-sm text-stone-600 file:mr-4 file:rounded-lg file:border-0 file:bg-stone-800 file:px-4 file:py-2 file:text-xs file:font-semibold file:text-white hover:file:bg-stone-700"
-              />
-              <div id="complaint-photo-preview-wrap" class="mt-3 hidden">
-                <p class="text-xs text-stone-500">Pratinjau foto terlampir:</p>
-                <img
-                  id="complaint-photo-preview"
-                  src=""
-                  alt="Pratinjau bukti pengaduan"
-                  class="mt-1.5 max-h-48 rounded-xl border border-stone-200 object-contain"
-                />
-              </div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-[#132535]/75 mb-1.5">Berkas Naskah (.DOC / .DOCX / .PDF)</label>
+              <input type="file" id="n-file" accept=".doc,.docx,.pdf" class="block w-full cursor-pointer rounded-xl border border-dashed border-stone-300 bg-stone-50 px-4 py-3 text-xs text-stone-600 file:mr-4 file:rounded-lg file:border-0 file:bg-stone-800 file:px-4 file:py-2 file:text-xs file:font-semibold file:text-white hover:file:bg-stone-700" />
             </div>
-            
-            <button 
-              type="submit"
-              class="w-full py-3.5 rounded-xl bg-[#7E7524] hover:bg-[#635C1B] text-white text-xs font-bold uppercase tracking-wider shadow transition-colors"
-            >
-              Kirim via WhatsApp
+
+            <button type="submit" class="w-full py-3.5 rounded-xl bg-[#7E7524] hover:bg-[#635C1B] text-white text-xs font-bold uppercase tracking-wider shadow transition-colors">
+              Kirim Naskah via WhatsApp
             </button>
           </form>
 
+          <!-- TAB 2: FORM KOMPLAIN & PENGADUAN PESANAN (DENGAN PILIHAN BUKU + SAMPUL) -->
+          <form id="form-komplain" onsubmit="submitKomplainWA(event)" class="hidden mt-6 space-y-5">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-[#132535]/75 mb-1.5">Nama Pemesan *</label>
+                <input type="text" id="k-name" required placeholder="Nama Anda" class="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-[#132535]/15 text-sm focus:outline-none focus:border-[#7E7524]" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-[#132535]/75 mb-1.5">Nomor WhatsApp *</label>
+                <input type="text" id="k-phone" required placeholder="+62 812-..." class="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-[#132535]/15 text-sm focus:outline-none focus:border-[#7E7524]" />
+              </div>
+            </div>
+
+            <!-- 1. Pilih Buku yang Dikomplain -->
+            <div class="p-4 rounded-2xl bg-[#FAF8F5] border border-[#132535]/10 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <p class="text-xs font-bold text-[#132535]">1. Klik Buku yang Ingin Dikomplain (Bisa Lebih dari Satu)</p>
+                <button type="button" id="clear-books-btn" onclick="clearSelectedBooks()" class="hidden text-xs font-bold text-[#D95E59] hover:underline">
+                  Hapus Pilihan (0)
+                </button>
+              </div>
+
+              <!-- Filter Kategori Buku -->
+              <div id="complaint-cat-filters" class="flex flex-wrap gap-1.5"></div>
+
+              <!-- Grid Pilihan Buku dengan Sampul -->
+              <div id="complaint-book-list" class="grid sm:grid-cols-2 gap-2.5 max-h-64 overflow-y-auto pr-1"></div>
+
+              <!-- Chip Buku Terpilih -->
+              <div id="complaint-selected-wrap" class="hidden pt-2 border-t border-[#132535]/10 flex flex-wrap items-center gap-1.5">
+                <span class="text-xs font-semibold text-[#7E7524]">Buku dipilih:</span>
+                <div id="complaint-selected-chips" class="flex flex-wrap gap-1.5"></div>
+              </div>
+            </div>
+
+            <!-- 2. Pilih Bagian Keluhan -->
+            <div class="space-y-2">
+              <p class="text-xs font-bold text-[#132535]">2. Pilih Bagian Keluhan *</p>
+              <div id="complaint-type-buttons" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <button type="button" onclick="selectComplaintType(this, 'Cetakan & Jilid')" class="complaint-type-btn py-2.5 px-3 rounded-xl border-2 border-[#7E7524] bg-[#7E7524]/10 text-[#132535] text-xs font-bold">Cetakan & Jilid</button>
+                <button type="button" onclick="selectComplaintType(this, 'Pengiriman & Kemasan')" class="complaint-type-btn py-2.5 px-3 rounded-xl border border-[#132535]/15 bg-white text-[#132535]/75 text-xs font-semibold">Pengiriman</button>
+                <button type="button" onclick="selectComplaintType(this, 'E-Book')" class="complaint-type-btn py-2.5 px-3 rounded-xl border border-[#132535]/15 bg-white text-[#132535]/75 text-xs font-semibold">E-Book</button>
+                <button type="button" onclick="selectComplaintType(this, 'Pembayaran & QRIS')" class="complaint-type-btn py-2.5 px-3 rounded-xl border border-[#132535]/15 bg-white text-[#132535]/75 text-xs font-semibold">Pembayaran</button>
+              </div>
+              <input type="hidden" id="k-category" value="Cetakan & Jilid" />
+            </div>
+
+            <!-- 3. Detail Keluhan -->
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-[#132535]/75 mb-1.5">3. Detail Keluhan Pesanan *</label>
+              <textarea id="k-detail" rows="3" required placeholder="Jelaskan kondisi buku/pesanan yang diterima..." class="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-[#132535]/15 text-sm focus:outline-none focus:border-[#7E7524]"></textarea>
+            </div>
+
+            <!-- 4. Foto Bukti -->
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-[#132535]/75 mb-1.5">4. Unggah Foto Bukti (JPG, PNG, Maks. 15 MB)</label>
+              <input type="file" id="k-photo" accept="image/jpeg,image/png" class="block w-full cursor-pointer rounded-xl border border-dashed border-stone-300 bg-stone-50 px-4 py-3 text-xs text-stone-600 file:mr-4 file:rounded-lg file:border-0 file:bg-stone-800 file:px-4 file:py-2 file:text-xs file:font-semibold file:text-white hover:file:bg-stone-700" />
+              <div id="complaint-photo-preview-wrap" class="mt-3 hidden">
+                <p class="text-xs text-stone-500">Pratinjau foto terlampir:</p>
+                <img id="complaint-photo-preview" src="" alt="Pratinjau bukti pengaduan" class="mt-1.5 max-h-44 rounded-xl border border-stone-200 object-contain" />
+              </div>
+            </div>
+
+            <button type="submit" class="w-full py-3.5 rounded-xl bg-[#7E7524] hover:bg-[#635C1B] text-white text-xs font-bold uppercase tracking-wider shadow transition-colors">
+              Kirim Pengaduan via WhatsApp
+            </button>
+          </form>
+
+          <!-- TAB 3: FORM PERTANYAAN UMUM -->
+          <form id="form-tanya" onsubmit="submitTanyaWA(event)" class="hidden mt-6 space-y-4">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-[#132535]/75 mb-1.5">Nama Lengkap *</label>
+                <input type="text" id="t-name" required placeholder="Nama Anda" class="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-[#132535]/15 text-sm focus:outline-none focus:border-[#7E7524]" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-[#132535]/75 mb-1.5">Nomor WhatsApp *</label>
+                <input type="text" id="t-phone" required placeholder="+62 812-..." class="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-[#132535]/15 text-sm focus:outline-none focus:border-[#7E7524]" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-[#132535]/75 mb-1.5">Topik Pertanyaan *</label>
+              <input type="text" id="t-subject" required placeholder="Contoh: Stok Buku / Kerja Sama Distribusi" class="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-[#132535]/15 text-sm focus:outline-none focus:border-[#7E7524]" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-[#132535]/75 mb-1.5">Pesan *</label>
+              <textarea id="t-message" rows="4" required placeholder="Tuliskan pertanyaan Anda..." class="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-[#132535]/15 text-sm focus:outline-none focus:border-[#7E7524]"></textarea>
+            </div>
+            <button type="submit" class="w-full py-3.5 rounded-xl bg-[#7E7524] hover:bg-[#635C1B] text-white text-xs font-bold uppercase tracking-wider shadow transition-colors">
+              Kirim Pertanyaan via WhatsApp
+            </button>
+          </form>
+
+          <!-- Feedback Box -->
           <div id="contact-feedback" class="hidden mt-5 p-4 rounded-2xl bg-[#7E7524]/15 border border-[#7E7524] text-xs sm:text-sm text-[#132535] leading-relaxed"></div>
         </div>
 
@@ -156,18 +262,205 @@
 
   <script src="app.js"></script>
   <script>
-    function handleContactSubmit(e) {
-      e.preventDefault();
-      const name = document.getElementById('c-name').value;
-      const purpose = document.getElementById('c-purpose').value;
-      const subject = document.getElementById('c-subject').value;
+    const selectedComplaintBooks = new Set();
+    let activeComplaintFilter = 'Semua';
+
+    function switchContactTab(tab) {
+      const tabs = ['naskah', 'komplain', 'tanya'];
+      tabs.forEach(t => {
+        const form = document.getElementById(`form-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tab) {
+          form.classList.remove('hidden');
+          btn.className = 'py-2.5 px-3 rounded-xl text-xs font-bold transition-all bg-[#2C2B29] text-white shadow-xs';
+        } else {
+          form.classList.add('hidden');
+          btn.className = 'py-2.5 px-3 rounded-xl text-xs font-bold transition-all text-[#132535]/70 hover:text-[#132535]';
+        }
+      });
+      document.getElementById('contact-feedback').classList.add('hidden');
+    }
+
+    function renderComplaintCatalog() {
+      if (typeof BOOKS_CATALOG === 'undefined') return;
+      const categories = ['Semua', 'Buku Novel', 'Buku Komik', 'Buku Biografi & Autobiografi', 'Buku Pengembangan Diri'];
+
+      const filterWrap = document.getElementById('complaint-cat-filters');
+      filterWrap.innerHTML = categories.map(cat => `
+        <button type="button" onclick="setComplaintFilter('${cat}')"
+          class="px-3 py-1 rounded-full text-[11px] font-semibold transition-colors ${
+            activeComplaintFilter === cat
+              ? 'bg-[#2C2B29] text-white'
+              : 'bg-white border border-[#132535]/15 text-[#132535]/75 hover:border-[#7E7524]'
+          }">
+          ${cat === 'Semua' ? 'Semua Buku' : cat.replace('Buku ', '')}
+        </button>
+      `).join('');
+
+      const filtered = activeComplaintFilter === 'Semua'
+        ? BOOKS_CATALOG
+        : BOOKS_CATALOG.filter(b => b.subCategory === activeComplaintFilter);
+
+      const listWrap = document.getElementById('complaint-book-list');
+      listWrap.innerHTML = filtered.map(book => {
+        const checked = selectedComplaintBooks.has(book.id);
+        return `
+          <label class="flex items-center gap-2.5 p-2 rounded-xl border cursor-pointer transition-all ${
+            checked ? 'border-[#7E7524] bg-[#7E7524]/10' : 'border-[#132535]/10 bg-white hover:border-[#7E7524]/50'
+          }">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleComplaintBook('${book.id}')" class="accent-[#7E7524] shrink-0" />
+            <img src="${book.cover}" alt="${book.title}" class="w-9 h-12 object-cover rounded shrink-0 bg-stone-200" />
+            <div class="min-w-0 flex-1">
+              <p class="text-xs font-bold text-[#132535] truncate">${book.title}</p>
+              <p class="text-[11px] text-[#132535]/60 truncate">${book.author} • ${formatRupiah(book.pricePrint)}</p>
+            </div>
+          </label>
+        `;
+      }).join('');
+
+      const clearBtn = document.getElementById('clear-books-btn');
+      const selectedWrap = document.getElementById('complaint-selected-wrap');
+      const chipsWrap = document.getElementById('complaint-selected-chips');
+
+      if (selectedComplaintBooks.size > 0) {
+        clearBtn.classList.remove('hidden');
+        clearBtn.textContent = `Hapus Pilihan (${selectedComplaintBooks.size})`;
+        selectedWrap.classList.remove('hidden');
+        chipsWrap.innerHTML = [...selectedComplaintBooks].map(id => {
+          const b = BOOKS_CATALOG.find(x => x.id === id);
+          return `
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white border border-[#7E7524] text-[11px] font-semibold text-[#132535]">
+              ${b ? b.title : id}
+              <button type="button" onclick="toggleComplaintBook('${id}')" class="text-[#D95E59] font-bold">×</button>
+            </span>
+          `;
+        }).join('');
+      } else {
+        clearBtn.classList.add('hidden');
+        selectedWrap.classList.add('hidden');
+      }
+    }
+
+    function setComplaintFilter(cat) {
+      activeComplaintFilter = cat;
+      renderComplaintCatalog();
+    }
+
+    function toggleComplaintBook(id) {
+      if (selectedComplaintBooks.has(id)) selectedComplaintBooks.delete(id);
+      else selectedComplaintBooks.add(id);
+      renderComplaintCatalog();
+    }
+
+    function clearSelectedBooks() {
+      selectedComplaintBooks.clear();
+      renderComplaintCatalog();
+    }
+
+    function selectComplaintType(btn, label) {
+      document.getElementById('k-category').value = label;
+      document.querySelectorAll('.complaint-type-btn').forEach(b => {
+        b.className = 'complaint-type-btn py-2.5 px-3 rounded-xl border border-[#132535]/15 bg-white text-[#132535]/75 text-xs font-semibold';
+      });
+      btn.className = 'complaint-type-btn py-2.5 px-3 rounded-xl border-2 border-[#7E7524] bg-[#7E7524]/10 text-[#132535] text-xs font-bold';
+    }
+
+    function openWhatsAppWithFeedback(name, categoryLabel, messageText, hasFileNote) {
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(messageText)}`;
       const fb = document.getElementById('contact-feedback');
       fb.classList.remove('hidden');
-      fb.innerHTML = `<strong>Terima kasih, ${name}!</strong> Pengajuan Anda untuk kategori <strong>${purpose}</strong> dengan subjek <em>“${subject}”</em> telah diterima redaksi Dime Publisher.`;
+      fb.innerHTML =
+        `<strong>Terima kasih, ${name}!</strong> Mengalihkan ke WhatsApp resmi Dime Publisher untuk <strong>${categoryLabel}</strong>.` +
+        (hasFileNote ? ' <em>(Silakan lampirkan file/foto bukti secara manual di ruang chat WhatsApp.)</em> ' : ' ') +
+        `<a href="${url}" target="_blank" rel="noopener noreferrer" class="underline font-bold text-[#7E7524]">Buka WhatsApp</a>`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function submitNaskahWA(e) {
+      e.preventDefault();
+      const name = document.getElementById('n-name').value.trim();
+      const email = document.getElementById('n-email').value.trim();
+      const phone = document.getElementById('n-phone').value.trim();
+      const track = document.getElementById('n-track').value;
+      const title = document.getElementById('n-title').value.trim();
+      const synopsis = document.getElementById('n-synopsis').value.trim();
+      const file = document.getElementById('n-file').files?.[0];
+
+      const text =
+        `Halo Redaksi Dime Publisher, saya ingin mengajukan naskah:\n\n` +
+        `*Jalur:* ${track}\n` +
+        `*Nama/Pena:* ${name}\n` +
+        `*Email:* ${email}\n` +
+        `*No. WA:* ${phone}\n` +
+        `*Judul Naskah:* ${title}\n` +
+        `*Sinopsis:* ${synopsis}\n` +
+        `*Berkas Naskah:* ${file ? file.name + ' (akan dilampirkan di chat)' : 'Menyusul di chat'}`;
+
+      openWhatsAppWithFeedback(name, track, text, true);
       e.target.reset();
     }
 
-    window.addEventListener('DOMContentLoaded', () => renderSharedChrome('contact'));
+    function submitKomplainWA(e) {
+      e.preventDefault();
+      const name = document.getElementById('k-name').value.trim();
+      const phone = document.getElementById('k-phone').value.trim();
+      const cat = document.getElementById('k-category').value;
+      const detail = document.getElementById('k-detail').value.trim();
+      const photo = document.getElementById('k-photo').files?.[0];
+
+      const bookTitles = [...selectedComplaintBooks]
+        .map(id => BOOKS_CATALOG.find(b => b.id === id)?.title)
+        .filter(Boolean);
+
+      const text =
+        `Halo Dime Publisher, saya ingin mengajukan *Pengaduan Pesanan*:\n\n` +
+        `*Nama Pemesan:* ${name}\n` +
+        `*No. WA:* ${phone}\n` +
+        `*Buku Terkait:* ${bookTitles.length ? bookTitles.join(', ') : 'Tidak memilih judul spesifik'}\n` +
+        `*Bagian Keluhan:* ${cat}\n` +
+        `*Detail Keluhan:* ${detail}\n` +
+        `*Foto Bukti:* ${photo ? photo.name + ' (akan dilampirkan di chat)' : 'Tidak ada'}`;
+
+      openWhatsAppWithFeedback(name, `Pengaduan (${cat})`, text, Boolean(photo));
+      e.target.reset();
+      clearSelectedBooks();
+      document.getElementById('complaint-photo-preview-wrap').classList.add('hidden');
+    }
+
+    function submitTanyaWA(e) {
+      e.preventDefault();
+      const name = document.getElementById('t-name').value.trim();
+      const phone = document.getElementById('t-phone').value.trim();
+      const subject = document.getElementById('t-subject').value.trim();
+      const message = document.getElementById('t-message').value.trim();
+
+      const text =
+        `Halo Dime Publisher, saya ingin bertanya:\n\n` +
+        `*Nama:* ${name}\n` +
+        `*No. WA:* ${phone}\n` +
+        `*Topik:* ${subject}\n` +
+        `*Pesan:* ${message}`;
+
+      openWhatsAppWithFeedback(name, subject, text, false);
+      e.target.reset();
+    }
+
+    document.getElementById('k-photo')?.addEventListener('change', function () {
+      const file = this.files?.[0];
+      const wrap = document.getElementById('complaint-photo-preview-wrap');
+      const img = document.getElementById('complaint-photo-preview');
+      if (!file || !file.type.startsWith('image/')) {
+        wrap.classList.add('hidden');
+        return;
+      }
+      img.src = URL.createObjectURL(file);
+      wrap.classList.remove('hidden');
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderSharedChrome('contact');
+      renderComplaintCatalog();
+    });
   </script>
 </body>
 </html>
