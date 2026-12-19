@@ -621,45 +621,74 @@ const BLOGS_DATA = [
     category: 'Pengumuman Redaksi',
     date: '18 November 2026',
     readTime: '3 mnt baca',
+    cover: 'assets/element-1814266570-1796881438006.jpg',
     title: 'Dime Publisher Membuka Seleksi Naskah Novel, Komik & Nonfiksi Periode Akhir Tahun',
     summary: 'Kesempatan bagi para penulis Indonesia untuk menerbitkan karya terbaiknya melalui jalur kurasi bebas biaya terbit dan distribusi nasional.',
-    body: 'Dime Publisher resmi membuka penerimaan naskah untuk lini Buku Novel, Buku Komik, Biografi, dan Pengembangan Diri. Naskah yang lolos seleksi dewan redaksi akan diterbitkan 100% gratis tanpa biaya produksi, dilengkapi ISBN & KDT resmi Perpustakaan Nasional RI serta royalti transparan 15%–20%.'
+    body: [
+      'Dime Publisher resmi membuka penerimaan naskah periode akhir tahun untuk lini Buku Novel, Buku Komik, Biografi & Autobiografi, serta Pengembangan Diri. Program ini dirancang untuk membuka akses terbit yang lebih adil bagi penulis baru maupun berpengalaman yang mengutamakan kedalaman gagasan.',
+      'Naskah yang lolos kurasi dewan redaksi akan melalui tahapan penyuntingan substantif, proofreading, perancangan sampul, serta tata letak isi tanpa biaya produksi di awal. Setiap judul yang terbit juga didaftarkan untuk ISBN dan KDT resmi Perpustakaan Nasional RI.',
+      'Selain edisi cetak berbahan bookpaper 72 gsm, karya terpilih berpeluang masuk ke kanal digital dan skema royalti transparan 15%–20%. Penulis cukup menyiapkan naskah rapi (.doc/.docx), sinopsis maksimal satu halaman, dan biodata singkat melalui halaman Contact.'
+    ].join('\n\n')
   },
   {
     id: 'blog-2',
     category: 'Panduan Penulis',
     date: '14 November 2026',
     readTime: '5 mnt baca',
+    cover: 'assets/element-1632111023-1796881455167.jpg',
     title: '5 Tips Menyusun Naskah Buku Perdana Agar Lolos Kurasi Redaksi',
     summary: 'Panduan praktis menyiapkan sinopsis yang memikat, merapikan struktur bab, dan menghindari kesalahan umum sebelum mengirim naskah.',
-    body: 'Editor akuisisi selalu menilai kejelasan premis dan kerapian tata tulis sejak halaman pertama. Pastikan Anda melampirkan sinopsis utuh maksimal 1 halaman, merapikan spasi dokumen menjadi 1,5 dengan huruf standar 12 pt, serta melakukan swasunting dasar sebelum mengirimkan berkas ke redaksi.'
+    body: [
+      'Menyelesaikan naskah pertama adalah pencapaian besar, tetapi tahap yang menentukan apakah sebuah buku siap terbit justru dimulai setelah draf rampung. Dalam proses kurasi redaksi di Dime Publisher, editor tidak hanya menilai keindahan kalimat, melainkan juga keutuhan gagasan dan kesiapan naskah untuk dibaca khalayak luas.',
+      'Pertama, susun sinopsis utuh maksimal satu halaman yang menjawab tiga hal: siapa tokoh atau fokus utamanya, konflik atau masalah inti yang diangkat, serta penyelesaian yang membuat cerita atau argumen terasa tuntas. Hindari ringkasan yang terlalu bertele-tele atau justru menggantung tanpa arah.',
+      'Kedua, rapikan struktur bab dan konsistensi istilah sejak awal. Untuk naskah fiksi, pastikan alur waktu, sudut pandang, dan karakterisasi tidak berubah mendadak; untuk nonfiksi, pastikan setiap subbab memiliki benang merah yang jelas menuju kesimpulan.',
+      'Ketiga, patuhi standar tata tulis dasar sebelum mengirim berkas: gunakan format .doc atau .docx berukuran A4, huruf Times New Roman atau Georgia 12 pt, serta spasi 1,5. Kerapian teknis membantu tim redaksi fokus menilai substansi karya Anda.',
+      'Keempat, lakukan swasunting minimal dua putaran—baca ulang dengan suara pelan untuk menangkap repetisi kata, typo, atau kalimat yang terlalu panjang. Terakhir, sertakan biodata singkat yang relevan agar redaksi memahami konteks kepenulisan Anda.'
+    ].join('\n\n')
   },
   {
     id: 'blog-3',
     category: 'Wawasan Literasi',
     date: '9 November 2026',
     readTime: '4 mnt baca',
+    cover: 'assets/element-891071207-1796881486754.jpg',
     title: 'Mengenal Pentingnya ISBN dan Hak Cipta bagi Penulis Buku',
     summary: 'Penjelasan lengkap mengenai fungsi International Standard Book Number (ISBN) dalam melindungi identitas buku serta memperluas distribusi.',
-    body: 'ISBN berfungsi sebagai identitas bibliografis unik berstandar internasional bagi setiap judul dan edisi buku. Dengan pendaftaran resmi ke Perpustakaan Nasional RI, karya Anda terdata secara legal dan mempermudah katalogisasi di toko buku maupun perpustakaan.'
+    body: [ 
+      'Bagi penulis maupun penerbit independen, ISBN (International Standard Book Number) sering dianggap sekadar deretan angka di bagian belakang sampul. Padahal, nomor ini adalah identitas bibliografis resmi yang membedakan satu judul, format, dan cetakan buku dari karya lainnya di tingkat global.',
+      'Melalui pendaftaran ISBN dan KDT resmi di Perpustakaan Nasional RI, metadata buku Anda tercatat secara baku—mulai dari judul, nama penulis, penerbit, hingga edisi. Hal ini mempermudah proses katalogisasi di toko buku, arsip digital, maupun perpustakaan.',
+      'Meski demikian, penting untuk membedakan fungsi ISBN dan hak cipta. Hak cipta melekat secara otomatis sejak karya diwujudkan dalam bentuk nyata, namun pencatatan resmi serta kontrak penerbitan yang transparan memperkuat posisi hukum penulis ketika terjadi sengketa atau adaptasi karya.',
+      'Di Dime Publisher, setiap judul yang diterbitkan melalui jalur kurasi maupun paket penerbitan dilengkapi kejelasan hak dan pembagian royalti yang terdokumentasi sehingga penulis dapat berkarya dengan lebih tenang.'
+    ].join('\n\n')
   },
   {
     id: 'blog-4',
     category: 'Rekomendasi Bacaan',
     date: '4 November 2026',
     readTime: '3 mnt baca',
+    cover: 'assets/element-698805475-1796881599786.jpg',
     title: 'Rekomendasi Bacaan Fiksi & Biografi Pilihan untuk Akhir Pekan',
     summary: 'Kurasi judul-judul pilihan mulai dari novel sastra hingga kisah biografi tokoh inspiratif yang layak masuk rak koleksi Anda.',
-    body: 'Dari novel klasik To Kill a Mockingbird hingga memoar hangat Ayah…: Kisah Buya Hamka dan catatan perjalanan The Motorcycle Diaries, seluruh pilihan buku di katalog Dime Publisher dikurasi untuk menemani waktu kontemplasi akhir pekan.'
+    body: [
+      'Akhir pekan sering kali menjadi jeda paling jujur untuk menepi dari notifikasi dan membaca ulang apa yang benar-benar penting. Di katalog Dime Publisher, kami mengelompokkan kurasi akhir pekan ke dalam dua suasana: empati naratif lewat fiksi dan ketajaman perspektif lewat biografi.',
+      'Untuk lini fiksi, judul-judul seperti To Kill a Mockingbird, Pride and Prejudice, serta karya sastra lokal seperti Serangkai dan Perempuan yang Menangis kepada Bulan Hitam menawarkan kedalaman karakter yang bertahan lama setelah halaman terakhir ditutup.',
+      'Sementara itu, bagi pembaca yang ingin menyelami rekam jejak sejarah dan keputusan manusia di balik peristiwa besar, biografi seperti Ayah…: Kisah Buya Hamka, Dari Penjara Ke Penjara, dan The Motorcycle Diaries menghadirkan pelajaran tentang integritas serta keberanian.',
+      'Anda dapat menyesuaikan pilihan format—baik edisi cetak softcover, e-book, maupun bundling—sesuai ritme membaca Anda di rumah maupun saat bepergian.'
+    ].join('\n\n')
   },
   {
     id: 'blog-5',
     category: 'Di Balik Layar',
     date: '29 Oktober 2026',
     readTime: '4 mnt baca',
+    cover: 'assets/element-1957162580-1796881373690.jpg',
     title: 'Di Balik Layar Proses Desain Sampul dan Tata Letak Buku yang Nyaman Dibaca',
     summary: 'Bagaimana tim kreatif kami memilih jenis huruf, margin halaman, dan visual sampul agar selaras dengan jiwa cerita di dalam buku.',
-    body: 'Kenyamanan mata pembaca adalah prioritas utama tim produksi Dime Publisher. Setiap buku dicetak menggunakan kertas bookpaper 72 gsm bernuansa gading hangat dengan proporsi margin dan spasi baris yang lega sehingga nyaman dibaca berjam-jam.'
+    body: [
+      'Sampul buku adalah janji pertama kepada pembaca, sementara tata letak isi adalah bukti apakah janji itu ditepati. Di ruang produksi Dime Publisher, perancangan visual selalu berangkat dari diskusi isi naskah—bukan sekadar mengejar tren warna.',
+      'Untuk bagian dalam, kami memilih tipografi yang memiliki keterbacaan tinggi pada sesi panjang, mengatur margin yang cukup lega agar ibu jari tidak menutupi teks, serta menjaga konsistensi running head dan nomor halaman.',
+      'Pemilihan kertas bookpaper 72 gsm bernuansa gading hangat juga berperan besar mengurangi pantulan cahaya sehingga mata tidak cepat lelah. Pada akhirnya, desain yang baik terasa "tidak terlihat": pembaca larut dalam gagasan tanpa terganggu oleh teknis halaman.'
+    ].join('\n\n')
   }
 ];
 
@@ -762,12 +791,12 @@ function processCheckout() {
   const totalNum = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
   const totalText = formatRupiah(totalNum);
   const waText = buildWhatsAppOrderText(cart, totalText, method);
-  const waUrl = `https://wa.me/${6281226460973}?text=${encodeURIComponent(waText)}`;
+  const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`;
 
   window.open(waUrl, '_blank', 'noopener,noreferrer');
   
   feedback.classList.remove('hidden');
-  feedback.innerHTML = `<strong>Dialihkan ke WhatsApp (${+6281226460973})!</strong> Total tagihan <strong>${totalText}</strong> via <strong>${method}</strong>. <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="underline font-bold text-[#7E7524]">Buka ulang WhatsApp</a> bila belum terbuka otomatis.`;
+  feedback.innerHTML = `<strong>Dialihkan ke WhatsApp (${WHATSAPP_NUMBER})!</strong> Total tagihan <strong>${totalText}</strong> via <strong>${method}</strong>. <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="underline font-bold text-[#7E7524]">Buka ulang WhatsApp</a> bila belum terbuka otomatis.`;
   
   cart = [];
   saveCart();
@@ -784,7 +813,9 @@ function openBookModal(bookId) {
   if (!modal || !content) return;
 
   content.innerHTML = `
-    <button onclick="closeBookModal()" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-[#F2EFEA] hover:bg-[#2C2B29] hover:text-white flex items-center justify-center font-bold transition-colors">✕</button>
+  <div class="sticky top-0 z-20 flex justify-end -mt-2 -mr-2 mb-2 pointer-events-none">
+    <button onclick="closeBookModal()" class="pointer-events-auto w-9 h-9 rounded-xl bg-[#F2EFEA] hover:bg-[#2C2B29] hover:text-white flex items-center justify-center font-bold shadow border border-[#132535]/10" >✕</button>
+  </div>
     <div class="grid sm:grid-cols-12 gap-6 items-start">
       <div class="sm:col-span-5 max-w-[200px] mx-auto w-full">
         <div class="book-3d rounded-lg overflow-hidden">
